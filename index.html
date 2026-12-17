@@ -1,20 +1,37 @@
 <!doctype html>
-<html lang="en" data-theme="midnight">
+<html data-projects="hidden" lang="en" data-theme="midnight">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nazima Jumaniyazova | Frontend Software Engineer</title>
+    <title>Nazima Jumaniyazova | Frontend Engineer · React &amp; TypeScript</title>
     <meta
       name="description"
-      content="Portfolio of Nazima Jumaniyazova, a frontend software engineer from Tashkent with 5 years of experience building large single-page applications in React and TypeScript."
+      content="Nazima Jumaniyazova, frontend engineer in Tashkent. Explore five years of React and TypeScript work in banking, fintech and low-code platforms."
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nazima Jumaniyazova",
+        "url": "https://nazimajumaniyazova.github.io/",
+        "jobTitle": "Frontend Software Engineer",
+        "sameAs": [
+          "https://github.com/nazimajumaniyazova",
+          "https://www.linkedin.com/in/nazima-jumaniyazova-7708a5269/"
+        ],
+        "knowsAbout": ["React", "TypeScript", "Fintech", "Frontend architecture"]
+      }
+    </script>
     <meta name="theme-color" content="#090c14" />
     <link rel="canonical" href="https://nazimajumaniyazova.github.io/" />
     <link rel="icon" href="./src/img/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nazimajumaniyazova.github.io/" />
-    <meta property="og:title" content="Nazima Jumaniyazova | Frontend Software Engineer" />
+    <meta
+      property="og:title"
+      content="Nazima Jumaniyazova | Frontend Engineer · React &amp; TypeScript"
+    />
     <meta
       property="og:description"
       content="Frontend software engineer. 5 years with React and TypeScript, 3 of them in banking and fintech."
@@ -27,7 +44,10 @@
       content="Nazima Jumaniyazova's portfolio, a resume shown as a code editor"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nazima Jumaniyazova | Frontend Software Engineer" />
+    <meta
+      name="twitter:title"
+      content="Nazima Jumaniyazova | Frontend Engineer · React &amp; TypeScript"
+    />
     <meta
       name="twitter:description"
       content="Frontend software engineer. 5 years with React and TypeScript, 3 of them in banking and fintech."
@@ -69,12 +89,19 @@
         } catch (e) {}
         if (layout.sidebar) root.style.setProperty('--sidebar-w', layout.sidebar + 'px');
         if (layout.terminal) root.style.setProperty('--terminal-h', layout.terminal + 'px');
-        // Simple view, a regular resume page (src/js/plain.js).
+        // Resume view, a regular resume page (src/js/plain.js).
         var view = null;
         try {
           view = localStorage.getItem('view');
         } catch (e) {}
-        if (view === 'plain' || /[?&]view=plain/.test(location.search)) {
+        var requested = new URLSearchParams(location.search).get('view');
+        var resume = requested === 'plain' || requested === 'resume';
+        if (!resume && requested !== 'developer') {
+          resume = location.hash
+            ? location.hash.startsWith('#plain-')
+            : view === 'plain' || (!view && matchMedia('(max-width: 47.99em)').matches);
+        }
+        if (resume) {
           root.classList.add('plain-view');
         }
         // Language: saved choice, a ?lang= link or the browser language (src/js/i18n.js).
@@ -112,9 +139,10 @@
     <script src="./src/js/hover.js" defer></script>
     <script src="./src/js/github.js" defer></script>
     <script src="./src/js/debug.js" defer></script>
-    <script src="./src/js/plain.js" defer></script>
+
     <script src="./src/js/locales/ru.js" defer></script>
     <script src="./src/js/i18n.js" defer></script>
+    <script src="./src/js/plain.js" defer></script>
     <!-- Anonymous statistics without cookies, through worker/guestbook.js to GoatCounter -->
     <script src="./src/js/guestbook.js" defer></script>
   </head>
@@ -147,14 +175,14 @@
           class="titlebar__plain"
           type="button"
           data-action="plain"
-          aria-label="Simple view"
-          title="Simple view: my resume as a regular page"
+          aria-label="Resume view"
+          title="Resume view: my resume as a regular page"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="5" y="3" width="14" height="18" rx="2" />
             <path d="M9 8h6M9 12h6M9 16h4" />
           </svg>
-          <span>Simple view</span>
+          <span>Resume view</span>
         </button>
         <a class="titlebar__cv" href="./src/files/CV_Nazima_Jumaniyazova_EN.pdf" download>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -334,17 +362,39 @@
               <li><a class="tree__file" href="#about" data-ext="md">about.md</a></li>
               <li><a class="tree__file" href="#skills" data-ext="json">skills.json</a></li>
               <li><a class="tree__file" href="#experience" data-ext="ts">experience.ts</a></li>
+              <li><a class="tree__file" href="#selected" data-ext="md">selected.md</a></li>
               <li>
-                <p class="tree__folder">projects</p>
+                <p class="tree__folder">case-studies</p>
                 <ul class="tree__list tree__list--nested">
-                  <li><a class="tree__file" href="#dachatop" data-ext="tsx">dachatop.tsx</a></li>
-                  <li><a class="tree__file" href="#videohub" data-ext="tsx">videohub.tsx</a></li>
-                  <li><a class="tree__file" href="#scolaro" data-ext="tsx">scolaro.tsx</a></li>
-                  <li><a class="tree__file" href="#minivan" data-ext="tsx">minivan.tsx</a></li>
-                  <li><a class="tree__file" href="#mymehmon" data-ext="tsx">mymehmon.tsx</a></li>
-                  <li><a class="tree__file" href="#todo-app" data-ext="tsx">todo-app.tsx</a></li>
+                  <li><a class="tree__file" href="#banking" data-ext="md">banking.md</a></li>
+                  <li><a class="tree__file" href="#ui-builder" data-ext="md">ui-builder.md</a></li>
+                  <li><a class="tree__file" href="#workflow" data-ext="md">workflow.md</a></li>
+                  <li>
+                    <a class="tree__file" href="#refactoring" data-ext="md">refactoring.md</a>
+                  </li>
+                  <li>
+                    <a class="tree__file" href="#how-i-built-this" data-ext="md"
+                      >how-i-built-this.md</a
+                    >
+                  </li>
                 </ul>
               </li>
+              <template data-project-content
+                ><li>
+                  <p class="tree__folder">projects</p>
+                  <ul class="tree__list tree__list--nested">
+                    <li><a class="tree__file" href="#buzzkill" data-ext="tsx">buzzkill.tsx</a></li>
+                    <li>
+                      <a class="tree__file" href="#puzzle-game" data-ext="tsx">puzzle-game.tsx</a>
+                    </li>
+                    <li><a class="tree__file" href="#dachatop" data-ext="tsx">dachatop.tsx</a></li>
+                    <li><a class="tree__file" href="#videohub" data-ext="tsx">videohub.tsx</a></li>
+                    <li><a class="tree__file" href="#scolaro" data-ext="tsx">scolaro.tsx</a></li>
+                    <li><a class="tree__file" href="#minivan" data-ext="tsx">minivan.tsx</a></li>
+                    <li><a class="tree__file" href="#mymehmon" data-ext="tsx">mymehmon.tsx</a></li>
+                  </ul>
+                </li>
+              </template>
               <li>
                 <p class="tree__folder">github</p>
                 <ul class="tree__list tree__list--nested">
@@ -358,6 +408,7 @@
               </li>
               <li><a class="tree__file" href="#languages" data-ext="yml">languages.yml</a></li>
               <li><a class="tree__file" href="#contact" data-ext="ts">contact.ts</a></li>
+              <li><a class="tree__file" href="#shortcuts" data-ext="md">shortcuts.md</a></li>
               <li>
                 <a
                   class="tree__file"
@@ -504,98 +555,35 @@
                 <p class="l"><span class="m">&gt;</span> Frontend Software Engineer, Tashkent</p>
                 <div class="l" aria-hidden="true"></div>
                 <p class="l">
-                  Frontend Engineer with 5 years of experience building and maintaining scalable web
-                  applications using <code class="s">React</code> and
-                  <code class="s">TypeScript</code>, including 3 years developing banking and
-                  fintech products.
+                  I build banking tools and low-code editors with React and TypeScript. I have 5
+                  years of frontend experience, including 3 in banking and fintech.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h2 class="l"><span class="h">## Selected work</span></h2>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#banking">Asakabank</a> ·
+                  <span
+                    >I built 5 core modules and deferred about 45% of the JavaScript with
+                    route-level code splitting.</span
+                  >
                 </p>
                 <div class="l" aria-hidden="true"></div>
                 <p class="l">
-                  I specialize in building complex, data-intensive interfaces, translating UI/UX
-                  designs into responsive applications, and optimizing frontend performance.
+                  <a href="#ui-builder">PLATMA</a> ·
+                  <span
+                    >I built nested drag and drop and 11 chart types for a visual app builder.</span
+                  >
                 </p>
                 <div class="l" aria-hidden="true"></div>
                 <p class="l">
-                  I take ownership of features end to end — from technical implementation and
-                  architecture decisions to testing and production delivery.
+                  <a href="#selected">All case studies</a> ·
+                  <a href="#experience">experience.ts</a> · <a href="#contact">contact.ts</a>
                 </p>
                 <div class="l" aria-hidden="true"></div>
                 <p class="l">
-                  Beyond development, I actively participate in code reviews, maintain technical
-                  documentation, and mentor fellow frontend engineers. Experienced in collaborating
-                  with cross-functional, distributed, and remote-first teams.
+                  <a href="#mentoring">mentoring.md</a> · <a href="#shortcuts">shortcuts.md</a>
                 </p>
-                <div class="l" aria-hidden="true"></div>
-                <h2 class="l"><span class="h">## Start here</span></h2>
-                <div class="l" aria-hidden="true"></div>
-                <ul>
-                  <li class="l">
-                    <span class="m">-</span> <a href="#dachatop">projects/</a>
-                    <span class="c">what I have built</span>
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> <a href="#experience">experience.ts</a>
-                    <span class="c">where I have worked</span>
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> <a href="#skills">skills.json</a>
-                    <span class="c">what I work with</span>
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> <a href="#mentoring">mentoring.md</a>
-                    <span class="c">teaching at The Rolling Scopes School</span>
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> <a href="#github">github/repos.json</a>
-                    <span class="c">my public repositories, live from GitHub</span>
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> <a href="#contact">contact.ts</a>
-                    <span class="c">how to reach me</span>
-                  </li>
-                </ul>
-                <div class="l" aria-hidden="true"></div>
-                <h2 class="l"><span class="h">## Shortcuts</span></h2>
-                <div class="l" aria-hidden="true"></div>
-                <ul>
-                  <li class="l">
-                    <span class="m">-</span> <kbd>Simple view</kbd> in the title bar shows all of
-                    this as a regular resume
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> <kbd>Ctrl K</kbd> search files and commands
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> <kbd>Ctrl Shift F</kbd> search inside all files
-                  </li>
-                  <li class="l"><span class="m">-</span> <kbd>Ctrl J</kbd> toggle the terminal</li>
-                  <li class="l"><span class="m">-</span> <kbd>Ctrl B</kbd> toggle the explorer</li>
-                  <li class="l">
-                    <span class="m">-</span> press <kbd>▶ Run</kbd> in any project file to start it
-                  </li>
-                  <li class="l"><span class="m">-</span> hover a skill to see where I used it</li>
-                  <li class="l">
-                    <span class="m">-</span> <kbd>Ctrl Shift G</kbd> my path as a commit graph
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> <kbd>F5</kbd> step through my career in the debugger
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> drag a tab to the right to open two files side by side
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> drag the edge of the side bar or the terminal to resize
-                    them
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> <a href="#settings">settings.json</a> font size, word
-                    wrap and more
-                  </li>
-                  <li class="l">
-                    <span class="m">-</span> type <kbd>help</kbd> in the terminal to see what it can
-                    do
-                  </li>
-                </ul>
               </div>
               <div class="file__preview">
                 <p class="preview-label" aria-hidden="true">Preview</p>
@@ -634,7 +622,8 @@
                     >
                   </p>
                   <div class="hero-card__actions">
-                    <a class="btn btn--primary" href="#dachatop">View my work</a>
+                    <a class="btn btn--primary" href="#selected">View case studies</a
+                    ><a class="btn" href="#contact">Get in touch</a>
                     <a class="btn" href="./src/files/CV_Nazima_Jumaniyazova_EN.pdf" download
                       >Download CV</a
                     >
@@ -643,6 +632,328 @@
               </div>
             </section>
 
+            <section
+              class="file"
+              id="selected"
+              data-name="selected.md"
+              data-path="selected.md"
+              data-ext="md"
+              data-lang="Markdown"
+            >
+              <div class="file__source code">
+                <h2 class="l"><span class="h">Engineering case studies</span></h2>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#banking">Rebuilding a risk platform in React</a><br /><span class="c"
+                    >Asakabank · 5 core modules</span
+                  >
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#ui-builder">Building a visual editor for low-code apps</a><br /><span
+                    class="c"
+                    >PLATMA · 11 chart types</span
+                  >
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#workflow">Managing loan recovery cases across roles</a><br /><span
+                    class="c"
+                    >Asakabank · Role-based access</span
+                  >
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#refactoring">Splitting a large React component</a><br /><span class="c"
+                    >Asakabank · 2,700 → 228</span
+                  >
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#how-i-built-this">One source for two views</a><br /><span class="c"
+                    >Portfolio · HTML · Sass · JS</span
+                  >
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <template data-project-content
+                  ><h2 class="l"><span class="h">Open-source projects</span></h2>
+                  <p class="l">
+                    <a href="#buzzkill">Buzzkill</a> · <a href="#puzzle-game">Sliding Puzzle</a>
+                  </p>
+                  <div class="l" aria-hidden="true"></div>
+                  <h2 class="l"><span class="h">Commercial projects</span></h2>
+                  <p class="l">
+                    <a href="#mymehmon">mymehmon.uz</a> · <a href="#minivan">minivan.uz</a> ·
+                    <a href="#videohub">videohub.uz</a> · <a href="#dachatop">dachatop.uz</a> ·
+                    <a href="#scolaro">scolaro.uz</a>
+                  </p>
+                </template>
+              </div>
+            </section>
+            <section
+              class="file"
+              id="banking"
+              data-name="banking.md"
+              data-path="case-studies/banking.md"
+              data-ext="md"
+              data-lang="Markdown"
+            >
+              <div class="file__source code">
+                <h2 class="l">
+                  <span class="h"><span>Rebuilding a risk platform in React</span></span>
+                </h2>
+                <p class="l">
+                  <span class="c">Asakabank</span> · <strong class="s">5 core modules</strong>
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The challenge</span></h3>
+                <p class="l case-text">
+                  The bank needed to move its risk platform to React and TypeScript. A user opening
+                  a dashboard would only need a fraction of the reporting and case management tools.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">My approach</span></h3>
+                <p class="l case-text">
+                  I designed the frontend architecture and routing and built five core modules. I
+                  split the code by route so the browser loads each module when the user opens it.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The result</span></h3>
+                <p class="l case-text">
+                  About 45% of the JavaScript now loads after the initial page request. For
+                  dashboards, I cached requests with TanStack Query and debounced search and
+                  filters.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#selected">← selected.md</a> · <a href="#ui-builder">ui-builder.md</a>
+                </p>
+              </div>
+            </section>
+            <section
+              class="file"
+              id="ui-builder"
+              data-name="ui-builder.md"
+              data-path="case-studies/ui-builder.md"
+              data-ext="md"
+              data-lang="Markdown"
+            >
+              <div class="file__source code">
+                <h2 class="l">
+                  <span class="h"><span>Building a visual editor for low-code apps</span></span>
+                </h2>
+                <p class="l">
+                  <span class="c">PLATMA</span> · <strong class="s">11 chart types</strong>
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The challenge</span></h3>
+                <p class="l case-text">
+                  A chart in a visual editor has two constraints. It must stay inside its parent
+                  when dragged and adapt when the user resizes the container.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">My approach</span></h3>
+                <p class="l case-text">
+                  I built nested drag and drop with react-dnd and react-rnd in the UI builder
+                  microfrontend. I constrained movement to the parent and aligned widget sizes to
+                  the grid.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The result</span></h3>
+                <p class="l case-text">
+                  I built widgets for 11 chart types with ECharts and Plotly. ResizeObserver tracks
+                  changes to the container even when the browser window stays the same size. The
+                  widgets also validate their configuration.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#selected">← selected.md</a> · <a href="#workflow">workflow.md</a>
+                </p>
+              </div>
+            </section>
+            <section
+              class="file"
+              id="workflow"
+              data-name="workflow.md"
+              data-path="case-studies/workflow.md"
+              data-ext="md"
+              data-lang="Markdown"
+            >
+              <div class="file__source code">
+                <h2 class="l">
+                  <span class="h"><span>Managing loan recovery cases across roles</span></span>
+                </h2>
+                <p class="l">
+                  <span class="c">Asakabank</span> · <strong class="s">Role-based access</strong>
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The challenge</span></h3>
+                <p class="l case-text">
+                  Different employees handle a case at each approval stage. The interface needs to
+                  reflect who can edit it, which fields are required and when the case is locked.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">My approach</span></h3>
+                <p class="l case-text">
+                  I used server-provided permissions to determine the available actions and
+                  generated dynamic forms from JSON schemas supplied by the backend.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The result</span></h3>
+                <p class="l case-text">
+                  I implemented the approval flow with case locking and a full audit trail. Staff
+                  can review the history of a case as it moves through approval.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#selected">← selected.md</a> · <a href="#refactoring">refactoring.md</a>
+                </p>
+              </div>
+            </section>
+            <section
+              class="file"
+              id="refactoring"
+              data-name="refactoring.md"
+              data-path="case-studies/refactoring.md"
+              data-ext="md"
+              data-lang="Markdown"
+            >
+              <div class="file__source code">
+                <h2 class="l">
+                  <span class="h"><span>Splitting a large React component</span></span>
+                </h2>
+                <p class="l">
+                  <span class="c">Asakabank</span> · <strong class="s">2,700 → 228</strong>
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The challenge</span></h3>
+                <p class="l case-text">
+                  One React component had grown to 2,700 lines. UI changes and updates to business
+                  logic involved editing the same file.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">My approach</span></h3>
+                <p class="l case-text">
+                  I extracted stateful logic into custom hooks, moved shared functions into
+                  utilities and split the UI into smaller components.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The result</span></h3>
+                <p class="l case-text">
+                  The main component now has 228 lines. This measures the size of the entry
+                  component only. The extracted logic lives in separate modules.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#selected">← selected.md</a> ·
+                  <a href="#how-i-built-this">how-i-built-this.md</a>
+                </p>
+              </div>
+            </section>
+            <section
+              class="file"
+              id="how-i-built-this"
+              data-name="how-i-built-this.md"
+              data-path="case-studies/how-i-built-this.md"
+              data-ext="md"
+              data-lang="Markdown"
+            >
+              <div class="file__source code">
+                <h2 class="l">
+                  <span class="h"><span>One source for two views</span></span>
+                </h2>
+                <p class="l">
+                  <span class="c">Portfolio</span> · <strong class="s">HTML · Sass · JS</strong>
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The challenge</span></h3>
+                <p class="l case-text">
+                  I wanted recruiters to scan a familiar resume and developers to explore files
+                  without keeping two copies of my work history in sync.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">My approach</span></h3>
+                <p class="l case-text">
+                  Each file is an HTML section with an ID and a path. The editor uses that registry
+                  for tabs and navigation. The resume reads the same sections and builds a single
+                  page.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <h3 class="l"><span class="h">The result</span></h3>
+                <p class="l case-text">
+                  Switching languages rebuilds the resume from the translated content. The trade-off
+                  is that changes to the markup also need a check in both views.
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a
+                    href="https://github.com/nazimajumaniyazova/nazimajumaniyazova.github.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source code</a
+                  >
+                </p>
+                <div class="l" aria-hidden="true"></div>
+                <p class="l">
+                  <a href="#selected">← selected.md</a> · <a href="#banking">banking.md</a>
+                </p>
+              </div>
+            </section>
+            <section
+              class="file"
+              id="shortcuts"
+              data-name="shortcuts.md"
+              data-path="shortcuts.md"
+              data-ext="md"
+              data-lang="Markdown"
+            >
+              <div class="file__source code">
+                <h2 class="l"><span class="h">## Shortcuts</span></h2>
+                <div class="l" aria-hidden="true"></div>
+                <ul>
+                  <li class="l">
+                    <span class="m">-</span> <kbd>Resume view</kbd> in the title bar shows all of
+                    this as a regular resume
+                  </li>
+                  <li class="l">
+                    <span class="m">-</span> <kbd>Ctrl K</kbd> search files and commands
+                  </li>
+                  <li class="l">
+                    <span class="m">-</span> <kbd>Ctrl Shift F</kbd> search inside all files
+                  </li>
+                  <li class="l"><span class="m">-</span> <kbd>Ctrl J</kbd> toggle the terminal</li>
+                  <li class="l"><span class="m">-</span> <kbd>Ctrl B</kbd> toggle the explorer</li>
+                  <template data-project-content
+                    ><li class="l">
+                      <span class="m">-</span> press <kbd>▶ Run</kbd> in any project file to start
+                      it
+                    </li>
+                  </template>
+                  <li class="l"><span class="m">-</span> hover a skill to see where I used it</li>
+                  <li class="l">
+                    <span class="m">-</span> <kbd>Ctrl Shift G</kbd> my path as a commit graph
+                  </li>
+                  <li class="l">
+                    <span class="m">-</span> <kbd>F5</kbd> step through my career in the debugger
+                  </li>
+                  <li class="l">
+                    <span class="m">-</span> drag a tab to the right to open two files side by side
+                  </li>
+                  <li class="l">
+                    <span class="m">-</span> drag the edge of the side bar or the terminal to resize
+                    them
+                  </li>
+                  <li class="l">
+                    <span class="m">-</span> <a href="#settings">settings.json</a> font size, word
+                    wrap and more
+                  </li>
+                  <li class="l">
+                    <span class="m">-</span> type <kbd>help</kbd> in the terminal to see what it can
+                    do
+                  </li>
+                </ul>
+              </div>
+            </section>
             <!-- about.md -->
 
             <section
@@ -657,26 +968,9 @@
                 <h2 class="l"><span class="h"># About me</span></h2>
                 <div class="l" aria-hidden="true"></div>
                 <p class="l">
-                  Frontend Engineer with 5 years of experience building and maintaining scalable web
-                  applications using <code class="s">React</code> and
-                  <code class="s">TypeScript</code>, including 3 years developing banking and
-                  fintech products.
-                </p>
-                <div class="l" aria-hidden="true"></div>
-                <p class="l">
-                  I specialize in building complex, data-intensive interfaces, translating UI/UX
-                  designs into responsive applications, and optimizing frontend performance.
-                </p>
-                <div class="l" aria-hidden="true"></div>
-                <p class="l">
-                  I take ownership of features end to end — from technical implementation and
-                  architecture decisions to testing and production delivery.
-                </p>
-                <div class="l" aria-hidden="true"></div>
-                <p class="l">
-                  Beyond development, I actively participate in code reviews, maintain technical
-                  documentation, and mentor fellow frontend engineers. Experienced in collaborating
-                  with cross-functional, distributed, and remote-first teams.
+                  I design frontend architecture, build data dashboards and take features from the
+                  first design review through testing and release. I also review pull requests and
+                  mentor frontend developers.
                 </p>
                 <div class="l" aria-hidden="true"></div>
                 <h3 class="l"><span class="h">## Right now</span></h3>
@@ -759,6 +1053,8 @@
                   <li class="l i1">
                     <span class="n">"testing"</span><span class="m">: [</span
                     ><span class="s skill">"Jest"</span><span class="m">,</span>
+                    <span class="s skill">"Vitest"</span>,
+                    <span class="s skill">"Playwright"</span>,
                     <span class="s skill">"React Testing Library"</span><span class="m">],</span>
                   </li>
                   <li class="l i1">
@@ -778,13 +1074,14 @@
                   </li>
                   <li class="l i1">
                     <span class="n">"tooling"</span><span class="m">: [</span
-                    ><span class="s skill">"Vite"</span><span class="m">,</span>
-                    <span class="s skill">"Webpack"</span><span class="m">,</span>
-                    <span class="s skill">"ESLint"</span><span class="m">,</span>
-                    <span class="s skill">"Prettier"</span><span class="m">,</span>
-                    <span class="s skill">"Git"</span><span class="m">,</span>
-                    <span class="s skill">"Chrome DevTools"</span><span class="m">,</span>
-                    <span class="s skill">"Figma"</span><span class="m">],</span>
+                    ><span class="s skill">"Storybook"</span>, <span class="s skill">"Vite"</span
+                    ><span class="m">,</span> <span class="s skill">"Webpack"</span
+                    ><span class="m">,</span> <span class="s skill">"ESLint"</span
+                    ><span class="m">,</span> <span class="s skill">"Prettier"</span
+                    ><span class="m">,</span> <span class="s skill">"Git"</span
+                    ><span class="m">,</span> <span class="s skill">"Chrome DevTools"</span
+                    ><span class="m">,</span> <span class="s skill">"Figma"</span
+                    ><span class="m">],</span>
                   </li>
                   <li class="l i1">
                     <span class="n">"practices"</span><span class="m">: [</span
@@ -1017,436 +1314,587 @@
               </div>
             </section>
 
-            <!-- Project files. To add a project, copy one <section class="file">, give it a new id, and add a matching link to the "projects" folder in the explorer above. A project without a screenshot simply has no file__preview block. -->
-
-            <section
-              class="file file--split"
-              id="dachatop"
-              data-name="dachatop.tsx"
-              data-path="projects/dachatop.tsx"
-              data-ext="tsx"
-              data-lang="TypeScript JSX"
-            >
-              <div class="file__source code">
-                <div class="l" aria-hidden="true">
-                  <span class="k">export const</span> <span class="f">DachaTop</span>
-                  <span class="m">= () =&gt; (</span>
-                </div>
-                <div class="l i1" aria-hidden="true">
-                  <span class="m">&lt;</span><span class="t">Project</span>
-                </div>
-                <h2 class="l i2">
-                  <span class="n">name</span><span class="m">=</span
-                  ><span class="s">"DachaTop.uz"</span>
-                </h2>
-                <p class="l i2">
-                  <span class="n">url</span><span class="m">=</span
-                  ><a href="https://dachatop.uz/" target="_blank" rel="noopener noreferrer"
-                    >"https://dachatop.uz/"</a
-                  >
-                </p>
-
-                <p class="l i2">
-                  <span class="n">role</span><span class="m">=</span
-                  ><span class="s">"Frontend, at Brain Development"</span>
-                </p>
-
-                <p class="l i2">
-                  <span class="n">about</span><span class="m">=</span
-                  ><span class="s"
-                    >"A real-estate portal for renting dachas, with authentication, analytics and
-                    listing management."</span
-                  >
-                </p>
-                <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
-                <div class="l" aria-hidden="true"><span class="m">);</span></div>
-                <div class="l" aria-hidden="true"></div>
-                <p class="l">
-                  <span class="c">// next:</span> <a href="#videohub">videohub.tsx</a>
-                </p>
-              </div>
-              <div class="file__preview">
-                <p class="preview-label" aria-hidden="true">Preview</p>
-                <div class="project-card">
-                  <a
-                    class="window window--link"
-                    href="https://dachatop.uz/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Open DachaTop.uz"
-                  >
-                    <span class="window__bar" aria-hidden="true"
-                      ><span class="window__dots"><i></i><i></i><i></i></span
-                      ><span class="window__title">dachatop.uz</span></span
+            <template data-project-content
+              ><section
+                class="file"
+                id="buzzkill"
+                data-name="buzzkill.tsx"
+                data-ext="tsx"
+                data-lang="TypeScript JSX"
+                data-path="projects/buzzkill.tsx"
+              >
+                <div class="file__source code">
+                  <div class="l"><span class="t">&lt;Project</span></div>
+                  <h2 class="l i2">
+                    <span class="n">name</span><span class="m">=</span
+                    ><span class="s">"Buzzkill"</span>
+                  </h2>
+                  <p class="l i2">
+                    <span class="n">url</span><span class="m">=</span
+                    ><a
+                      href="https://buzzkill-five.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >"https://buzzkill-five.vercel.app/"</a
                     >
-                    <img
-                      src="./src/img/project-dachatop.webp"
-                      width="1280"
-                      height="800"
-                      loading="lazy"
-                      alt="DachaTop.uz listing page with filters, calendar and dacha cards"
-                    />
-                  </a>
-                  <div class="project-card__actions">
+                  </p>
+                  <p class="l i2">
+                    <span class="n">code</span><span class="m">=</span
+                    ><a
+                      href="https://github.com/nazimajumaniyazova/buzzkill"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >"https://github.com/nazimajumaniyazova/buzzkill"</a
+                    >
+                  </p>
+                  <p class="l i2">
+                    <span class="n">about</span><span class="m">=</span
+                    ><span class="s"
+                      >"I separated game logic from the React UI, documented reusable components in
+                      Storybook and tested gameplay with Vitest and Playwright. The game also works
+                      offline."</span
+                    >
+                  </p>
+                  <p class="l i2">
+                    <span class="n">stack</span><span class="m">={[</span
+                    ><span class="s skill">"React"</span>,
+                    <span class="s skill">"TypeScript"</span>,
+                    <span class="s skill">"TanStack Query"</span>,
+                    <span class="s skill">"Storybook"</span>, <span class="s skill">"Vitest"</span>,
+                    <span class="s skill">"Playwright"</span><span class="m">]}</span>
+                  </p>
+                  <div class="l"><span class="t">/&gt;</span></div>
+                  <div class="l" aria-hidden="true"></div>
+                  <p class="l">
                     <a
-                      class="btn btn--primary"
+                      href="https://buzzkill-five.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live demo</a
+                    >
+                    ·
+                    <a
+                      href="https://github.com/nazimajumaniyazova/buzzkill"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Source code</a
+                    >
+                    ·
+                    <a
+                      href="https://buzzkill-storybook.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Storybook</a
+                    >
+                  </p>
+                  <p class="l"><a href="#selected">← selected.md</a></p>
+                </div>
+              </section>
+              <section
+                class="file"
+                id="puzzle-game"
+                data-name="puzzle-game.tsx"
+                data-ext="tsx"
+                data-lang="TypeScript JSX"
+                data-path="projects/puzzle-game.tsx"
+              >
+                <div class="file__source code">
+                  <div class="l"><span class="t">&lt;Project</span></div>
+                  <h2 class="l i2">
+                    <span class="n">name</span><span class="m">=</span
+                    ><span class="s">"Sliding Puzzle"</span>
+                  </h2>
+                  <p class="l i2">
+                    <span class="n">url</span><span class="m">=</span
+                    ><a
+                      href="https://nazimajumaniyazova.github.io/puzzle-game/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >"https://nazimajumaniyazova.github.io/puzzle-game/"</a
+                    >
+                  </p>
+                  <p class="l i2">
+                    <span class="n">code</span><span class="m">=</span
+                    ><a
+                      href="https://github.com/nazimajumaniyazova/puzzle-game"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >"https://github.com/nazimajumaniyazova/puzzle-game"</a
+                    >
+                  </p>
+                  <p class="l i2">
+                    <span class="n">about</span><span class="m">=</span
+                    ><span class="s"
+                      >"A Web Worker searches for the shortest solution on boards up to 4×4 and
+                      falls back to a constructive algorithm. I used property-based tests to check
+                      generated boards."</span
+                    >
+                  </p>
+                  <p class="l i2">
+                    <span class="n">stack</span><span class="m">={[</span
+                    ><span class="s skill">"TypeScript"</span>,
+                    <span class="s skill">"Web Workers"</span>, <span class="s skill">"Vite"</span>,
+                    <span class="s skill">"Vitest"</span>, <span class="s skill">"Playwright"</span
+                    ><span class="m">]}</span>
+                  </p>
+                  <div class="l"><span class="t">/&gt;</span></div>
+                  <div class="l" aria-hidden="true"></div>
+                  <p class="l">
+                    <a
+                      href="https://nazimajumaniyazova.github.io/puzzle-game/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live demo</a
+                    >
+                    ·
+                    <a
+                      href="https://github.com/nazimajumaniyazova/puzzle-game"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Source code</a
+                    >
+                  </p>
+                  <p class="l"><a href="#selected">← selected.md</a></p>
+                </div>
+              </section>
+              <!-- Project files. To add a project, copy one <section class="file">, give it a new id, and add a matching link to the "projects" folder in the explorer above. A project without a screenshot simply has no file__preview block. -->
+
+              <section
+                class="file file--split"
+                id="dachatop"
+                data-name="dachatop.tsx"
+                data-path="projects/dachatop.tsx"
+                data-ext="tsx"
+                data-lang="TypeScript JSX"
+              >
+                <div class="file__source code">
+                  <div class="l" aria-hidden="true">
+                    <span class="k">export const</span> <span class="f">DachaTop</span>
+                    <span class="m">= () =&gt; (</span>
+                  </div>
+                  <div class="l i1" aria-hidden="true">
+                    <span class="m">&lt;</span><span class="t">Project</span>
+                  </div>
+                  <h2 class="l i2">
+                    <span class="n">name</span><span class="m">=</span
+                    ><span class="s">"DachaTop.uz"</span>
+                  </h2>
+                  <p class="l i2">
+                    <span class="n">url</span><span class="m">=</span
+                    ><a href="https://dachatop.uz/" target="_blank" rel="noopener noreferrer"
+                      >"https://dachatop.uz/"</a
+                    >
+                  </p>
+
+                  <p class="l i2">
+                    <span class="n">role</span><span class="m">=</span
+                    ><span class="s">"Frontend, at Brain Development"</span>
+                  </p>
+
+                  <p class="l i2">
+                    <span class="n">about</span><span class="m">=</span
+                    ><span class="s"
+                      >"A real-estate portal for renting dachas, with authentication, analytics and
+                      listing management."</span
+                    >
+                  </p>
+                  <p class="l i2">
+                    <span class="n">stack</span><span class="m">={[</span
+                    ><span class="s skill">"React"</span>, <span class="s skill">"REST API"</span
+                    ><span class="m">]}</span>
+                  </p>
+                  <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
+                  <div class="l" aria-hidden="true"><span class="m">);</span></div>
+                  <div class="l" aria-hidden="true"></div>
+                  <p class="l">
+                    <span class="c">// next:</span> <a href="#videohub">videohub.tsx</a>
+                  </p>
+                </div>
+                <div class="file__preview">
+                  <p class="preview-label" aria-hidden="true">Preview</p>
+                  <div class="project-card">
+                    <a
+                      class="window window--link"
                       href="https://dachatop.uz/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Open live site</a
+                      aria-label="Open DachaTop.uz"
                     >
+                      <span class="window__bar" aria-hidden="true"
+                        ><span class="window__dots"><i></i><i></i><i></i></span
+                        ><span class="window__title">dachatop.uz</span></span
+                      >
+                      <img
+                        src="./src/img/project-dachatop.webp"
+                        width="1280"
+                        height="800"
+                        loading="lazy"
+                        alt="DachaTop.uz listing page with filters, calendar and dacha cards"
+                      />
+                    </a>
+                    <div class="project-card__actions">
+                      <a
+                        class="btn btn--primary"
+                        href="https://dachatop.uz/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Open live site</a
+                      >
 
-                    <a class="btn" href="#videohub">Next project</a>
+                      <a class="btn" href="#videohub">Next project</a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </section>
+              </section>
 
-            <section
-              class="file file--split"
-              id="videohub"
-              data-name="videohub.tsx"
-              data-path="projects/videohub.tsx"
-              data-ext="tsx"
-              data-lang="TypeScript JSX"
-            >
-              <div class="file__source code">
-                <div class="l" aria-hidden="true">
-                  <span class="k">export const</span> <span class="f">Videohub</span>
-                  <span class="m">= () =&gt; (</span>
-                </div>
-                <div class="l i1" aria-hidden="true">
-                  <span class="m">&lt;</span><span class="t">Project</span>
-                </div>
-                <h2 class="l i2">
-                  <span class="n">name</span><span class="m">=</span
-                  ><span class="s">"Videohub.uz"</span>
-                </h2>
-                <p class="l i2">
-                  <span class="n">url</span><span class="m">=</span
-                  ><a href="https://videohub.uz/" target="_blank" rel="noopener noreferrer"
-                    >"https://videohub.uz/"</a
-                  >
-                </p>
-                <p class="l i2">
-                  <span class="n">role</span><span class="m">=</span
-                  ><span class="s">"Frontend, at Brain Development"</span>
-                </p>
-
-                <p class="l i2">
-                  <span class="n">stack</span><span class="m">={[</span
-                  ><span class="s skill">'React 18'</span><span class="m">,</span>
-                  <span class="s skill">'React Router'</span><span class="m">,</span>
-                  <span class="s skill">'Ant Design'</span><span class="m">,</span>
-                  <span class="s skill">'Sass'</span><span class="m">,</span>
-                  <span class="s skill">'Styled Components'</span><span class="m">,</span>
-                  <span class="s skill">'Formik'</span><span class="m">,</span>
-                  <span class="s skill">'Yup'</span><span class="m">,</span>
-                  <span class="s skill">'Draft.js'</span><span class="m">,</span>
-                  <span class="s skill">'React Player'</span><span class="m">]}</span>
-                </p>
-                <p class="l i2">
-                  <span class="n">about</span><span class="m">=</span
-                  ><span class="s"
-                    >"A learning management system (LMS) with progress tracking, role-based access
-                    and in-app messaging."</span
-                  >
-                </p>
-                <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
-                <div class="l" aria-hidden="true"><span class="m">);</span></div>
-                <div class="l" aria-hidden="true"></div>
-                <p class="l"><span class="c">// next:</span> <a href="#scolaro">scolaro.tsx</a></p>
-              </div>
-              <div class="file__preview">
-                <p class="preview-label" aria-hidden="true">Preview</p>
-                <div class="project-card">
-                  <a
-                    class="window window--link"
-                    href="https://videohub.uz/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Open Videohub.uz"
-                  >
-                    <span class="window__bar" aria-hidden="true"
-                      ><span class="window__dots"><i></i><i></i><i></i></span
-                      ><span class="window__title">videohub.uz</span></span
+              <section
+                class="file file--split"
+                id="videohub"
+                data-name="videohub.tsx"
+                data-path="projects/videohub.tsx"
+                data-ext="tsx"
+                data-lang="TypeScript JSX"
+              >
+                <div class="file__source code">
+                  <div class="l" aria-hidden="true">
+                    <span class="k">export const</span> <span class="f">Videohub</span>
+                    <span class="m">= () =&gt; (</span>
+                  </div>
+                  <div class="l i1" aria-hidden="true">
+                    <span class="m">&lt;</span><span class="t">Project</span>
+                  </div>
+                  <h2 class="l i2">
+                    <span class="n">name</span><span class="m">=</span
+                    ><span class="s">"Videohub.uz"</span>
+                  </h2>
+                  <p class="l i2">
+                    <span class="n">url</span><span class="m">=</span
+                    ><a href="https://videohub.uz/" target="_blank" rel="noopener noreferrer"
+                      >"https://videohub.uz/"</a
                     >
-                    <img
-                      src="./src/img/project-videohub.webp"
-                      width="1280"
-                      height="800"
-                      loading="lazy"
-                      alt="Videohub.uz home page with a list of programming courses"
-                    />
-                  </a>
-                  <div class="project-card__actions">
+                  </p>
+                  <p class="l i2">
+                    <span class="n">role</span><span class="m">=</span
+                    ><span class="s">"Frontend, at Brain Development"</span>
+                  </p>
+
+                  <p class="l i2">
+                    <span class="n">stack</span><span class="m">={[</span
+                    ><span class="s skill">'React 18'</span><span class="m">,</span>
+                    <span class="s skill">'React Router'</span><span class="m">,</span>
+                    <span class="s skill">'Ant Design'</span><span class="m">,</span>
+                    <span class="s skill">'Sass'</span><span class="m">,</span>
+                    <span class="s skill">'Styled Components'</span><span class="m">,</span>
+                    <span class="s skill">'Formik'</span><span class="m">,</span>
+                    <span class="s skill">'Yup'</span><span class="m">,</span>
+                    <span class="s skill">'Draft.js'</span><span class="m">,</span>
+                    <span class="s skill">'React Player'</span><span class="m">]}</span>
+                  </p>
+                  <p class="l i2">
+                    <span class="n">about</span><span class="m">=</span
+                    ><span class="s"
+                      >"A learning management system (LMS) with progress tracking, role-based access
+                      and in-app messaging."</span
+                    >
+                  </p>
+                  <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
+                  <div class="l" aria-hidden="true"><span class="m">);</span></div>
+                  <div class="l" aria-hidden="true"></div>
+                  <p class="l">
+                    <span class="c">// next:</span> <a href="#scolaro">scolaro.tsx</a>
+                  </p>
+                </div>
+                <div class="file__preview">
+                  <p class="preview-label" aria-hidden="true">Preview</p>
+                  <div class="project-card">
                     <a
-                      class="btn btn--primary"
+                      class="window window--link"
                       href="https://videohub.uz/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Open live site</a
+                      aria-label="Open Videohub.uz"
                     >
+                      <span class="window__bar" aria-hidden="true"
+                        ><span class="window__dots"><i></i><i></i><i></i></span
+                        ><span class="window__title">videohub.uz</span></span
+                      >
+                      <img
+                        src="./src/img/project-videohub.webp"
+                        width="1280"
+                        height="800"
+                        loading="lazy"
+                        alt="Videohub.uz home page with a list of programming courses"
+                      />
+                    </a>
+                    <div class="project-card__actions">
+                      <a
+                        class="btn btn--primary"
+                        href="https://videohub.uz/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Open live site</a
+                      >
 
-                    <a class="btn" href="#scolaro">Next project</a>
+                      <a class="btn" href="#scolaro">Next project</a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </section>
+              </section>
 
-            <section
-              class="file"
-              id="scolaro"
-              data-name="scolaro.tsx"
-              data-path="projects/scolaro.tsx"
-              data-ext="tsx"
-              data-lang="TypeScript JSX"
-            >
-              <div class="file__source code">
-                <div class="l" aria-hidden="true">
-                  <span class="k">export const</span> <span class="f">Scolaro</span>
-                  <span class="m">= () =&gt; (</span>
-                </div>
-                <div class="l i1" aria-hidden="true">
-                  <span class="m">&lt;</span><span class="t">Project</span>
-                </div>
-                <h2 class="l i2">
-                  <span class="n">name</span><span class="m">=</span
-                  ><span class="s">"Scolaro.uz"</span>
-                </h2>
-                <p class="l i2">
-                  <span class="n">role</span><span class="m">=</span
-                  ><span class="s">"Frontend, at Brain Development"</span>
-                </p>
-                <p class="l i2">
-                  <span class="n">stack</span><span class="m">={[</span
-                  ><span class="s skill">'React'</span><span class="m">,</span>
-                  <span class="s skill">'REST API'</span><span class="m">]}</span>
-                </p>
-                <p class="l i2">
-                  <span class="n">about</span><span class="m">=</span
-                  ><span class="s"
-                    >"A university admissions platform with advanced filtering and reviews."</span
-                  >
-                </p>
-                <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
-                <div class="l" aria-hidden="true"><span class="m">);</span></div>
-                <div class="l" aria-hidden="true"></div>
-                <p class="l"><span class="c">// next:</span> <a href="#minivan">minivan.tsx</a></p>
-              </div>
-            </section>
-
-            <section
-              class="file"
-              id="minivan"
-              data-name="minivan.tsx"
-              data-path="projects/minivan.tsx"
-              data-ext="tsx"
-              data-lang="TypeScript JSX"
-            >
-              <div class="file__source code">
-                <div class="l" aria-hidden="true">
-                  <span class="k">export const</span> <span class="f">Minivan</span>
-                  <span class="m">= () =&gt; (</span>
-                </div>
-                <div class="l i1" aria-hidden="true">
-                  <span class="m">&lt;</span><span class="t">Project</span>
-                </div>
-                <h2 class="l i2">
-                  <span class="n">name</span><span class="m">=</span
-                  ><span class="s">"Minivan.uz"</span>
-                </h2>
-                <p class="l i2">
-                  <span class="n">url</span><span class="m">=</span
-                  ><a href="https://minivan.uz/" target="_blank" rel="noopener noreferrer"
-                    >"https://minivan.uz/"</a
-                  >
-                </p>
-
-                <p class="l i2">
-                  <span class="n">stack</span><span class="m">={[</span
-                  ><span class="s skill">'React 18'</span><span class="m">,</span>
-                  <span class="s skill">'TypeScript'</span><span class="m">,</span>
-                  <span class="s skill">'Vite'</span><span class="m">,</span>
-                  <span class="s skill">'Ant Design'</span><span class="m">,</span>
-                  <span class="s skill">'Tailwind CSS'</span><span class="m">,</span>
-                  <span class="s skill">'React Query'</span><span class="m">,</span>
-                  <span class="s skill">'Zustand'</span><span class="m">,</span>
-                  <span class="s skill">'i18next'</span><span class="m">]}</span>
-                </p>
-                <p class="l i2">
-                  <span class="n">about</span><span class="m">=</span
-                  ><span class="s"
-                    >"A transport rental platform offering minivans and minibuses for city
-                    transfers, tours, business trips, and events with or without a driver."</span
-                  >
-                </p>
-                <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
-                <div class="l" aria-hidden="true"><span class="m">);</span></div>
-                <div class="l" aria-hidden="true"></div>
-                <p class="l">
-                  <span class="c">// next:</span> <a href="#mymehmon">mymehmon.tsx</a>
-                </p>
-              </div>
-            </section>
-
-            <section
-              class="file"
-              id="mymehmon"
-              data-name="mymehmon.tsx"
-              data-path="projects/mymehmon.tsx"
-              data-ext="tsx"
-              data-lang="TypeScript JSX"
-            >
-              <div class="file__source code">
-                <div class="l" aria-hidden="true">
-                  <span class="k">export const</span> <span class="f">MyMehmon</span>
-                  <span class="m">= () =&gt; (</span>
-                </div>
-                <div class="l i1" aria-hidden="true">
-                  <span class="m">&lt;</span><span class="t">Project</span>
-                </div>
-                <h2 class="l i2">
-                  <span class="n">name</span><span class="m">=</span
-                  ><span class="s">"MyMehmon.uz partner panel"</span>
-                </h2>
-
-                <p class="l i2">
-                  <span class="n">stack</span><span class="m">={[</span
-                  ><span class="s skill">'React 19'</span><span class="m">,</span>
-                  <span class="s skill">'TypeScript'</span><span class="m">,</span>
-                  <span class="s skill">'Vite'</span><span class="m">,</span>
-                  <span class="s skill">'React Hook Form'</span><span class="m">,</span>
-                  <span class="s skill">'React Query'</span><span class="m">,</span>
-                  <span class="s skill">'Yup'</span><span class="m">,</span>
-                  <span class="s skill">'Tailwind CSS'</span><span class="m">,</span>
-                  <span class="s skill">'i18next'</span><span class="m">]}</span>
-                </p>
-                <p class="l i2">
-                  <span class="n">about</span><span class="m">=</span
-                  ><span class="s"
-                    >"An admin panel for a hospitality booking platform that allows hotel owners to
-                    manage listings, rooms, bookings, and services."</span
-                  >
-                </p>
-                <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
-                <div class="l" aria-hidden="true"><span class="m">);</span></div>
-                <div class="l" aria-hidden="true"></div>
-                <p class="l">
-                  <span class="c">// next:</span> <a href="#todo-app">todo-app.tsx</a>
-                </p>
-              </div>
-            </section>
-
-            <section
-              class="file file--split"
-              id="todo-app"
-              data-name="todo-app.tsx"
-              data-path="projects/todo-app.tsx"
-              data-ext="tsx"
-              data-lang="TypeScript JSX"
-            >
-              <div class="file__source code">
-                <div class="l" aria-hidden="true">
-                  <span class="k">export const</span> <span class="f">TodoApp</span>
-                  <span class="m">= () =&gt; (</span>
-                </div>
-                <div class="l i1" aria-hidden="true">
-                  <span class="m">&lt;</span><span class="t">Project</span>
-                </div>
-                <h2 class="l i2">
-                  <span class="n">name</span><span class="m">=</span
-                  ><span class="s">"Advanced Todo app"</span>
-                </h2>
-                <p class="l i2">
-                  <span class="n">url</span><span class="m">=</span
-                  ><a
-                    href="https://nazimajumaniyazova.github.io/redux-toolkit/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >"https://nazimajumaniyazova.github.io/redux-toolkit/"</a
-                  >
-                </p>
-                <p class="l i2">
-                  <span class="n">code</span><span class="m">=</span
-                  ><a
-                    href="https://github.com/nazimajumaniyazova/redux-toolkit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >"https://github.com/nazimajumaniyazova/redux-toolkit"</a
-                  >
-                </p>
-
-                <p class="l i2">
-                  <span class="n">stack</span><span class="m">={[</span
-                  ><span class="s skill">'React'</span><span class="m">,</span>
-                  <span class="s skill">'Redux Toolkit'</span><span class="m">]}</span>
-                </p>
-                <p class="l i2">
-                  <span class="n">about</span><span class="m">=</span
-                  ><span class="s"
-                    >"Todo application with a simple list and an async list. A small study
-                    project."</span
-                  >
-                </p>
-                <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
-                <div class="l" aria-hidden="true"><span class="m">);</span></div>
-                <div class="l" aria-hidden="true"></div>
-                <p class="l">
-                  <span class="c">// more on</span>
-                  <a
-                    href="https://github.com/nazimajumaniyazova"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >github.com/nazimajumaniyazova</a
-                  >
-                </p>
-              </div>
-              <div class="file__preview">
-                <p class="preview-label" aria-hidden="true">Preview</p>
-                <div class="project-card">
-                  <a
-                    class="window window--link"
-                    href="https://nazimajumaniyazova.github.io/redux-toolkit/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Open Advanced Todo app"
-                  >
-                    <span class="window__bar" aria-hidden="true"
-                      ><span class="window__dots"><i></i><i></i><i></i></span
-                      ><span class="window__title"
-                        >nazimajumaniyazova.github.io/redux-toolkit</span
-                      ></span
+              <section
+                class="file"
+                id="scolaro"
+                data-name="scolaro.tsx"
+                data-path="projects/scolaro.tsx"
+                data-ext="tsx"
+                data-lang="TypeScript JSX"
+              >
+                <div class="file__source code">
+                  <div class="l" aria-hidden="true">
+                    <span class="k">export const</span> <span class="f">Scolaro</span>
+                    <span class="m">= () =&gt; (</span>
+                  </div>
+                  <div class="l i1" aria-hidden="true">
+                    <span class="m">&lt;</span><span class="t">Project</span>
+                  </div>
+                  <h2 class="l i2">
+                    <span class="n">name</span><span class="m">=</span
+                    ><span class="s">"Scolaro.uz"</span>
+                  </h2>
+                  <p class="l i2">
+                    <span class="n">role</span><span class="m">=</span
+                    ><span class="s">"Frontend, at Brain Development"</span>
+                  </p>
+                  <p class="l i2">
+                    <span class="n">stack</span><span class="m">={[</span
+                    ><span class="s skill">'React'</span><span class="m">,</span>
+                    <span class="s skill">'REST API'</span><span class="m">]}</span>
+                  </p>
+                  <p class="l i2">
+                    <span class="n">about</span><span class="m">=</span
+                    ><span class="s"
+                      >"A university admissions platform with advanced filtering and reviews."</span
                     >
-                    <img
-                      src="./src/img/project-todo.webp"
-                      width="1280"
-                      height="800"
-                      loading="lazy"
-                      alt="Advanced Todo app with simple and async lists"
-                    />
-                  </a>
-                  <div class="project-card__actions">
-                    <a
-                      class="btn btn--primary"
+                  </p>
+                  <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
+                  <div class="l" aria-hidden="true"><span class="m">);</span></div>
+                  <div class="l" aria-hidden="true"></div>
+                  <p class="l">
+                    <span class="c">// next:</span> <a href="#minivan">minivan.tsx</a>
+                  </p>
+                </div>
+              </section>
+
+              <section
+                class="file"
+                id="minivan"
+                data-name="minivan.tsx"
+                data-path="projects/minivan.tsx"
+                data-ext="tsx"
+                data-lang="TypeScript JSX"
+              >
+                <div class="file__source code">
+                  <div class="l" aria-hidden="true">
+                    <span class="k">export const</span> <span class="f">Minivan</span>
+                    <span class="m">= () =&gt; (</span>
+                  </div>
+                  <div class="l i1" aria-hidden="true">
+                    <span class="m">&lt;</span><span class="t">Project</span>
+                  </div>
+                  <h2 class="l i2">
+                    <span class="n">name</span><span class="m">=</span
+                    ><span class="s">"Minivan.uz"</span>
+                  </h2>
+                  <p class="l i2">
+                    <span class="n">url</span><span class="m">=</span
+                    ><a href="https://minivan.uz/" target="_blank" rel="noopener noreferrer"
+                      >"https://minivan.uz/"</a
+                    >
+                  </p>
+
+                  <p class="l i2">
+                    <span class="n">stack</span><span class="m">={[</span
+                    ><span class="s skill">'React 18'</span><span class="m">,</span>
+                    <span class="s skill">'TypeScript'</span><span class="m">,</span>
+                    <span class="s skill">'Vite'</span><span class="m">,</span>
+                    <span class="s skill">'Ant Design'</span><span class="m">,</span>
+                    <span class="s skill">'Tailwind CSS'</span><span class="m">,</span>
+                    <span class="s skill">'React Query'</span><span class="m">,</span>
+                    <span class="s skill">'Zustand'</span><span class="m">,</span>
+                    <span class="s skill">'i18next'</span><span class="m">]}</span>
+                  </p>
+                  <p class="l i2">
+                    <span class="n">about</span><span class="m">=</span
+                    ><span class="s"
+                      >"A transport rental platform offering minivans and minibuses for city
+                      transfers, tours, business trips, and events with or without a driver."</span
+                    >
+                  </p>
+                  <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
+                  <div class="l" aria-hidden="true"><span class="m">);</span></div>
+                  <div class="l" aria-hidden="true"></div>
+                  <p class="l">
+                    <span class="c">// next:</span> <a href="#mymehmon">mymehmon.tsx</a>
+                  </p>
+                </div>
+              </section>
+
+              <section
+                class="file"
+                id="mymehmon"
+                data-name="mymehmon.tsx"
+                data-path="projects/mymehmon.tsx"
+                data-ext="tsx"
+                data-lang="TypeScript JSX"
+              >
+                <div class="file__source code">
+                  <div class="l" aria-hidden="true">
+                    <span class="k">export const</span> <span class="f">MyMehmon</span>
+                    <span class="m">= () =&gt; (</span>
+                  </div>
+                  <div class="l i1" aria-hidden="true">
+                    <span class="m">&lt;</span><span class="t">Project</span>
+                  </div>
+                  <h2 class="l i2">
+                    <span class="n">name</span><span class="m">=</span
+                    ><span class="s">"MyMehmon.uz partner panel"</span>
+                  </h2>
+
+                  <p class="l i2">
+                    <span class="n">stack</span><span class="m">={[</span
+                    ><span class="s skill">'React 19'</span><span class="m">,</span>
+                    <span class="s skill">'TypeScript'</span><span class="m">,</span>
+                    <span class="s skill">'Vite'</span><span class="m">,</span>
+                    <span class="s skill">'React Hook Form'</span><span class="m">,</span>
+                    <span class="s skill">'React Query'</span><span class="m">,</span>
+                    <span class="s skill">'Yup'</span><span class="m">,</span>
+                    <span class="s skill">'Tailwind CSS'</span><span class="m">,</span>
+                    <span class="s skill">'i18next'</span><span class="m">]}</span>
+                  </p>
+                  <p class="l i2">
+                    <span class="n">about</span><span class="m">=</span
+                    ><span class="s"
+                      >"An admin panel for a hospitality booking platform that allows hotel owners
+                      to manage listings, rooms, bookings, and services."</span
+                    >
+                  </p>
+                  <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
+                  <div class="l" aria-hidden="true"><span class="m">);</span></div>
+                  <div class="l" aria-hidden="true"></div>
+                  <p class="l">
+                    <span class="c">// next:</span> <a href="#selected">selected.md</a>
+                  </p>
+                </div>
+              </section>
+
+              <section
+                class="file file--split"
+                id="todo-app"
+                data-name="todo-app.tsx"
+                data-path="archive/todo-app.tsx"
+                data-ext="tsx"
+                data-lang="TypeScript JSX"
+              >
+                <div class="file__source code">
+                  <div class="l" aria-hidden="true">
+                    <span class="k">export const</span> <span class="f">TodoApp</span>
+                    <span class="m">= () =&gt; (</span>
+                  </div>
+                  <div class="l i1" aria-hidden="true">
+                    <span class="m">&lt;</span><span class="t">Project</span>
+                  </div>
+                  <h2 class="l i2">
+                    <span class="n">name</span><span class="m">=</span
+                    ><span class="s">"Advanced Todo app"</span>
+                  </h2>
+                  <p class="l i2">
+                    <span class="n">url</span><span class="m">=</span
+                    ><a
                       href="https://nazimajumaniyazova.github.io/redux-toolkit/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Open live site</a
+                      >"https://nazimajumaniyazova.github.io/redux-toolkit/"</a
                     >
-                    <a
-                      class="btn"
+                  </p>
+                  <p class="l i2">
+                    <span class="n">code</span><span class="m">=</span
+                    ><a
                       href="https://github.com/nazimajumaniyazova/redux-toolkit"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >View code</a
+                      >"https://github.com/nazimajumaniyazova/redux-toolkit"</a
                     >
+                  </p>
+
+                  <p class="l i2">
+                    <span class="n">stack</span><span class="m">={[</span
+                    ><span class="s skill">'React'</span><span class="m">,</span>
+                    <span class="s skill">'Redux Toolkit'</span><span class="m">]}</span>
+                  </p>
+                  <p class="l i2">
+                    <span class="n">about</span><span class="m">=</span
+                    ><span class="s"
+                      >"Todo application with a simple list and an async list. A small study
+                      project."</span
+                    >
+                  </p>
+                  <div class="l i1" aria-hidden="true"><span class="m">/&gt;</span></div>
+                  <div class="l" aria-hidden="true"><span class="m">);</span></div>
+                  <div class="l" aria-hidden="true"></div>
+                  <p class="l">
+                    <span class="c">// more on</span>
+                    <a
+                      href="https://github.com/nazimajumaniyazova"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >github.com/nazimajumaniyazova</a
+                    >
+                  </p>
+                </div>
+                <div class="file__preview">
+                  <p class="preview-label" aria-hidden="true">Preview</p>
+                  <div class="project-card">
+                    <a
+                      class="window window--link"
+                      href="https://nazimajumaniyazova.github.io/redux-toolkit/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open Advanced Todo app"
+                    >
+                      <span class="window__bar" aria-hidden="true"
+                        ><span class="window__dots"><i></i><i></i><i></i></span
+                        ><span class="window__title"
+                          >nazimajumaniyazova.github.io/redux-toolkit</span
+                        ></span
+                      >
+                      <img
+                        src="./src/img/project-todo.webp"
+                        width="1280"
+                        height="800"
+                        loading="lazy"
+                        alt="Advanced Todo app with simple and async lists"
+                      />
+                    </a>
+                    <div class="project-card__actions">
+                      <a
+                        class="btn btn--primary"
+                        href="https://nazimajumaniyazova.github.io/redux-toolkit/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Open live site</a
+                      >
+                      <a
+                        class="btn"
+                        href="https://github.com/nazimajumaniyazova/redux-toolkit"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >View code</a
+                      >
+                    </div>
                   </div>
                 </div>
-              </div>
-            </section>
-
-            <!-- github/repos.json: filled from the GitHub API by src/js/github.js -->
+              </section> </template
+            ><!-- github/repos.json: filled from the GitHub API by src/js/github.js -->
 
             <section
               class="file file--split"
@@ -1825,7 +2273,7 @@
           >
             Terminal
           </button>
-          <span class="terminal__hint" aria-hidden="true">try: help, run, npm test, snake</span>
+          <span class="terminal__hint" aria-hidden="true">try: help, hire, npm test, snake</span>
           <button class="icon-btn" type="button" aria-label="Clear terminal" data-term="clear">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" />
@@ -1902,7 +2350,7 @@
       </footer>
     </div>
 
-    <!-- Simple view: a regular resume page built from the files above (src/js/plain.js) -->
+    <!-- Resume view: a regular resume page built from the files above (src/js/plain.js) -->
     <div class="plain" id="plain"></div>
 
     <!-- Command palette -->

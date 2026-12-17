@@ -11,13 +11,83 @@
   P.locales = P.locales || {};
 
   P.locales.ru = {
+    Cases: 'Кейсы',
+    'Asakabank · 5 core modules': 'Asakabank · 5 ключевых модулей',
+    'PLATMA · 11 chart types': 'PLATMA · 11 типов графиков',
+    'Asakabank · Role-based access': 'Asakabank · Ролевой доступ',
+    'Asakabank · 2,700 → 228': 'Asakabank · 2700 → 228 строк',
+    '2,700 → 228': '2700 → 228 строк',
+    'Rebuilding a risk platform in React': 'Переписывание платформы управления рисками на React',
+    '5 core modules': '5 ключевых модулей',
+    'The bank needed to move its risk platform to React and TypeScript. A user opening a dashboard would only need a fraction of the reporting and case management tools.':
+      'Банк переводил платформу управления рисками на React и TypeScript. Сотруднику, который открывает дашборд, сразу нужна лишь часть инструментов для отчётности и работы с делами.',
+    'I designed the frontend architecture and routing and built five core modules. I split the code by route so the browser loads each module when the user opens it.':
+      'Я спроектировала архитектуру фронтенда и маршрутизацию, разработала пять ключевых модулей. Разделила код по маршрутам, чтобы браузер загружал каждый модуль при переходе в него.',
+    'About 45% of the JavaScript now loads after the initial page request. For dashboards, I cached requests with TanStack Query and debounced search and filters.':
+      'Около 45% JavaScript теперь загружается по мере необходимости. На дашбордах я добавила кеширование запросов через TanStack Query и отложила отправку запросов до паузы во вводе.',
+    'Building a visual editor for low-code apps': 'Визуальный редактор для low-code приложений',
+    '11 chart types': '11 типов графиков',
+    'A chart in a visual editor has two constraints. It must stay inside its parent when dragged and adapt when the user resizes the container.':
+      'У графика в визуальном редакторе два ограничения. При перетаскивании он должен оставаться внутри родительского блока, а при изменении размеров блока подстраиваться под него.',
+    'I built nested drag and drop with react-dnd and react-rnd in the UI builder microfrontend. I constrained movement to the parent and aligned widget sizes to the grid.':
+      'В микрофронтенде конструктора я реализовала перетаскивание вложенных элементов с помощью react-dnd и react-rnd. Ограничила перемещение границами родителя и привязала размеры виджетов к сетке.',
+    'I built widgets for 11 chart types with ECharts and Plotly. ResizeObserver tracks changes to the container even when the browser window stays the same size. The widgets also validate their configuration.':
+      'Я разработала виджеты для 11 типов графиков на ECharts и Plotly. ResizeObserver отслеживает размер контейнера, даже если ширина окна браузера не меняется. Виджеты также проверяют настройки графиков.',
+    'Managing loan recovery cases across roles': 'Согласование дел по взысканию задолженности',
+    'Role-based access': 'Ролевой доступ',
+    'Different employees handle a case at each approval stage. The interface needs to reflect who can edit it, which fields are required and when the case is locked.':
+      'На каждом этапе согласования с делом работают разные сотрудники. Интерфейс должен показывать, кто может его изменить, какие поля нужно заполнить и когда дело заблокировано.',
+    'I used server-provided permissions to determine the available actions and generated dynamic forms from JSON schemas supplied by the backend.':
+      'Я использовала права, полученные от сервера, для отображения доступных действий. Формы строила динамически по JSON-схемам с бэкенда.',
+    'I implemented the approval flow with case locking and a full audit trail. Staff can review the history of a case as it moves through approval.':
+      'Я реализовала согласование с блокировкой дела и журналом изменений. Сотрудники могут проследить историю дела на всех этапах согласования.',
+    'Splitting a large React component': 'Рефакторинг крупного React-компонента',
+    'One React component had grown to 2,700 lines. UI changes and updates to business logic involved editing the same file.':
+      'Один React-компонент вырос до 2700 строк. Для изменений в интерфейсе и бизнес-логике приходилось править один и тот же файл.',
+    'I extracted stateful logic into custom hooks, moved shared functions into utilities and split the UI into smaller components.':
+      'Я вынесла логику состояния в собственные хуки, общие функции в утилиты, а интерфейс разделила на небольшие компоненты.',
+    'The main component now has 228 lines. This measures the size of the entry component only. The extracted logic lives in separate modules.':
+      'В основном компоненте осталось 228 строк. Эта цифра относится только к главному компоненту. Вынесенная логика находится в отдельных модулях.',
+    'One source for two views': 'Два режима из одного источника',
+    'I wanted recruiters to scan a familiar resume and developers to explore files without keeping two copies of my work history in sync.':
+      'Я хотела дать рекрутерам привычное резюме, а разработчикам возможность изучать файлы. При этом мне важно обновлять опыт работы в одном месте.',
+    'Each file is an HTML section with an ID and a path. The editor uses that registry for tabs and navigation. The resume reads the same sections and builds a single page.':
+      'Каждый файл представлен HTML-секцией с идентификатором и путём. Редактор использует этот список для вкладок и навигации. Резюме собирается из тех же секций.',
+    'Switching languages rebuilds the resume from the translated content. The trade-off is that changes to the markup also need a check in both views.':
+      'При смене языка резюме собирается заново из переведённого содержимого. Из-за этой связи при изменении разметки нужно проверять оба режима.',
+    'The challenge': 'Задача',
+    'My approach': 'Мой подход',
+    'The result': 'Результат',
+    '"I separated game logic from the React UI, documented reusable components in Storybook and tested gameplay with Vitest and Playwright. The game also works offline."':
+      '"Я отделила игровую логику от интерфейса React, описала компоненты в Storybook и протестировала игру с Vitest и Playwright. Игра работает и без сети."',
+    '"A Web Worker searches for the shortest solution on boards up to 4×4 and falls back to a constructive algorithm. I used property-based tests to check generated boards."':
+      '"Web Worker ищет кратчайшее решение на полях до 4×4 и при необходимости переходит к конструктивному алгоритму. Для проверки генерации полей я использовала тесты на основе свойств."',
+    'I build banking tools and low-code editors with React and TypeScript. I have 5 years of frontend experience, including 3 in banking and fintech.':
+      'Разрабатываю банковские системы и визуальные конструкторы на React и TypeScript. У меня 5 лет опыта во фронтенде, из них 3 года в банковской сфере и финтехе.',
+    'Engineering case studies': 'Инженерные кейсы',
+    'Open-source projects': 'Проекты с открытым кодом',
+    'Commercial projects': 'Коммерческие проекты',
+    '## Selected work': '## Избранные работы',
+    'I built 5 core modules and deferred about 45% of the JavaScript with route-level code splitting.':
+      'Разработала 5 ключевых модулей и отложила загрузку около 45% JavaScript, разделив код по маршрутам.',
+    'I built nested drag and drop and 11 chart types for a visual app builder.':
+      'Реализовала перетаскивание вложенных элементов и 11 типов графиков для конструктора приложений.',
+    'All case studies': 'Все кейсы',
+    'I design frontend architecture, build data dashboards and take features from the first design review through testing and release. I also review pull requests and mentor frontend developers.':
+      'Проектирую архитектуру фронтенда, разрабатываю дашборды и веду задачи от обсуждения макетов до тестирования и выпуска. Провожу ревью кода и помогаю начинающим разработчикам.',
+    'Live demo': 'Открыть демо',
+    'Get in touch': 'Связаться',
+    'Frontend engineer · React & TypeScript · Tashkent':
+      'Frontend-разработчик · React и TypeScript · Ташкент',
+    'Explore {help} or get in touch {hire}.': 'Справка {help} · Контакты {hire}',
+
     // ---------- Page and editor chrome ----------
-    'Nazima Jumaniyazova | Frontend Software Engineer':
-      'Nazima Jumaniyazova | Frontend-разработчик',
+    'Nazima Jumaniyazova | Frontend Engineer · React & TypeScript':
+      'Nazima Jumaniyazova | Frontend-разработчик · React, TypeScript и финтех',
     'Skip to content': 'Перейти к содержимому',
     'Toggle explorer': 'Показать или скрыть проводник',
-    'Simple view': 'Простой вид',
-    'Simple view: my resume as a regular page': 'Простой вид: резюме обычной страницей',
+    'Resume view': 'Резюме',
+    'Resume view: my resume as a regular page': 'Открыть резюме на одной странице',
     Tools: 'Инструменты',
     'Explorer (Ctrl B)': 'Проводник (Ctrl B)',
     'Search in files (Ctrl Shift F)': 'Поиск по файлам (Ctrl Shift F)',
@@ -55,7 +125,7 @@
     'Open to the side': 'Открыть сбоку',
     Terminal: 'Терминал',
     'Resize the terminal': 'Изменить высоту терминала',
-    'try: help, run, npm test, snake': 'попробуйте: help, run, npm test, snake',
+    'try: help, hire, npm test, snake': 'попробуйте: help, hire, npm test, snake',
     'Clear terminal': 'Очистить терминал',
     'Toggle terminal': 'Показать или скрыть терминал',
     'Terminal command': 'Команда терминала',
@@ -105,8 +175,8 @@
     'how to reach me': 'как со мной связаться',
     'my public repositories, live from GitHub': 'мои публичные репозитории прямо с GitHub',
     '## Shortcuts': '## Горячие клавиши',
-    '- Simple view in the title bar shows all of this as a regular resume':
-      '<span class="m">-</span> <kbd>Простой вид</kbd> в верхней панели показывает всё это обычным резюме',
+    '- Resume view in the title bar shows all of this as a regular resume':
+      '<span class="m">-</span> <kbd>Резюме</kbd> в верхней панели показывает всё это обычным резюме',
     '- Ctrl K search files and commands':
       '<span class="m">-</span> <kbd>Ctrl K</kbd> поиск файлов и команд',
     '- Ctrl Shift F search inside all files':
@@ -132,7 +202,8 @@
     '- type help in the terminal to see what it can do':
       '<span class="m">-</span> наберите <kbd>help</kbd> в терминале, чтобы узнать, что он умеет',
     'Portrait of Nazima Jumaniyazova': 'Портрет: Nazima Jumaniyazova',
-    'View my work': 'Мои проекты',
+    'View case studies': 'Смотреть кейсы',
+    'Project demos are being updated.': 'Обновляю демоверсии проектов.',
     'Download CV': 'Скачать CV',
 
     // ---------- about.md ----------
@@ -299,7 +370,7 @@
     'Your message': 'Ваше сообщение',
     'Hi Nazima! I would like to talk about…': 'Здравствуйте, Назима! Хочу обсудить…',
 
-    // ---------- Simple view (src/js/plain.js) ----------
+    // ---------- Resume view (src/js/plain.js) ----------
     Sections: 'Разделы',
     About: 'Обо мне',
     Projects: 'Проекты',
@@ -312,14 +383,14 @@
     verify: 'проверить',
     Location: 'Город',
     'Write me an email': 'Написать мне письмо',
-    'Editor view': 'Вид редактора',
+    'Developer view': 'Редактор',
     'Back to top': 'Наверх',
-    'This is the simple view of a portfolio built like a code editor.':
-      'Это простой вид портфолио, сделанного в виде редактора кода.',
+    'This is the resume view of a portfolio built like a code editor.':
+      'Это портфолио также можно посмотреть в интерактивном редакторе.',
     'Open the editor view': 'Открыть вид редактора',
     'Not a developer? The same resume is also a regular page.':
       'Не разработчик? Это же резюме есть в виде обычной страницы.',
-    'Open simple view': 'Открыть простой вид',
+    'Open resume view': 'Открыть резюме',
     Close: 'Закрыть',
     'Programming languages': 'Языки программирования',
     Frameworks: 'Фреймворки',

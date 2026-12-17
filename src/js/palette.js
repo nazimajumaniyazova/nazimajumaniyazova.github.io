@@ -44,7 +44,7 @@
         })),
       [
         {
-          label: 'Simple view: my resume as a regular page',
+          label: 'Resume view: my resume as a regular page',
           hint: 'view',
           run: () => P.setPlain && P.setPlain(true),
         },

@@ -17,10 +17,10 @@
   // Old section links and friendly names that should still open a file.
   const ALIASES = {
     home: 'readme',
-    portfolio: 'dachatop',
-    projects: 'dachatop',
+    portfolio: 'selected',
+    projects: 'selected',
     joytop: 'dachatop',
-    work: 'dachatop',
+    work: 'selected',
     contacts: 'contact',
   };
 
@@ -36,6 +36,23 @@
   const statusMsg = $('#status-msg');
   const statusTheme = $('#status-theme');
   const statusClock = $('#status-clock');
+
+  // Set data-projects="visible" on <html> to restore the gallery in both views.
+  const showProjects = root.dataset.projects === 'visible';
+  $$('template[data-project-content]').forEach((template) => {
+    if (showProjects) template.replaceWith(template.content);
+    else template.remove();
+  });
+  if (!showProjects) {
+    $$('#experience a[href^="#"]').forEach((link) => {
+      if (!document.getElementById(link.hash.slice(1))) {
+        const text = document.createElement('span');
+        text.className = 's';
+        text.textContent = link.textContent;
+        link.replaceWith(text);
+      }
+    });
+  }
 
   const files = $$('.file').map((el) => ({
     id: el.id,

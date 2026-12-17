@@ -248,3 +248,51 @@
     gap: 0.6rem;
   }
 }
+
+#readme .file__preview {
+  padding: 2.4rem 1.15rem 1.5rem;
+}
+.hero-card__actions .btn {
+  padding: 0.6rem 0.8rem;
+  min-height: 2.65rem;
+}
+@container (max-width: 33rem) {
+  .hero-card {
+    max-width: 29rem;
+    grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+  }
+  .hero-card__photo {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 100%;
+    margin: 0;
+  }
+  .hero-card__name,
+  .hero-card__role,
+  .hero-card__stack {
+    grid-column: 2;
+  }
+  .hero-card__name {
+    font-size: clamp(1.15rem, 7.4cqi, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+  .hero-card__actions {
+    grid-column: 1/-1;
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+  }
+  .hero-card__actions .btn {
+    flex: auto;
+    padding: 0.6rem 0.45rem;
+    font-size: 0.82rem;
+  }
+  .hero-card__role,
+  .hero-card__stack {
+    font-size: 0.84rem;
+  }
+  .hero-card__photo .window__title {
+    display: none;
+  }
+}

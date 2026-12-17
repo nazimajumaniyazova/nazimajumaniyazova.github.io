@@ -1,4 +1,4 @@
-// Simple view: the same content as a regular one-page resume, for visitors
+// Resume view: the same content as a regular one-page resume, for visitors
 // who do not live in code editors. Everything is read from the files on the
 // page, so there is one source of truth. Open it with the button in the title
 // bar, the palette, the "plain" terminal command or a ?view=plain link.
@@ -216,10 +216,12 @@
     const me = readme();
     const contact = Object.assign({}, ...records('#contact li.l'));
     const cv = $('.titlebar__cv');
+    const projectGroups = projects();
     const sections = [
+      ['cases', 'Cases'],
       ['about', 'About'],
       ['experience', 'Experience'],
-      ['projects', 'Projects'],
+      ...(projectGroups.length ? [['projects', 'Projects']] : []),
       ['skills', 'Skills'],
       ['mentoring', 'Mentoring'],
       ['education', 'Education'],
@@ -257,6 +259,21 @@
         ? ''
         : '<p class="plain__summary">' + esc(me.summary) + '</p>') +
       list(links, 'plain__links') +
+      '</div><div class="highlights">' +
+      $$(
+        '#readme .file__source p a[href="#banking"], #readme .file__source p a[href="#ui-builder"]',
+      )
+        .map(
+          (a) =>
+            '<a href="#plain-cases" data-study="' +
+            esc(a.hash.slice(1)) +
+            '"><strong>' +
+            esc(flat(a)) +
+            ' ↗</strong> ' +
+            esc(flat(a.nextElementSibling)) +
+            '</a>',
+        )
+        .join('') +
       '</div></header>' +
       '<nav class="plain__toc" aria-label="' +
       esc(t('Sections')) +
@@ -301,9 +318,39 @@
       )
       .join('');
 
-    const projectsHtml =
+    const casesHtml = P.files
+      .filter((file) => file.path.startsWith('case-studies/'))
+      .map((file) => {
+        const heading = flat($('h2', file.el));
+        const metric = flat($('p', file.el));
+        const paragraphs = $$('.case-text', file.el)
+          .map(
+            (el) =>
+              '<p><strong>' +
+              esc(flat(el.previousElementSibling)) +
+              '</strong> ' +
+              esc(flat(el)) +
+              '</p>',
+          )
+          .join('');
+        const repo = $('a[href^="https"]', file.el);
+        return (
+          '<details class="study" data-case="' +
+          esc(file.id) +
+          '"><summary>' +
+          esc(heading) +
+          '<span>' +
+          esc(metric) +
+          '</span></summary>' +
+          paragraphs +
+          (repo ? external(repo.href, t('Source code')) : '') +
+          '</details>'
+        );
+      })
+      .join('');
+    const cards = (items) =>
       '<div class="plain__cards">' +
-      projects()
+      items
         .map(
           (project) =>
             '<article class="plain__card" id="plain-p-' +
@@ -332,6 +379,16 @@
         .join('') +
       '</div>';
 
+    const isOpen = (project) => Boolean(project.code);
+    const projectsHtml =
+      '<h3 class="plain__sub">' +
+      esc(t('Open-source projects')) +
+      '</h3>' +
+      cards(projectGroups.filter(isOpen)) +
+      '<h3 class="plain__sub">' +
+      esc(t('Commercial projects')) +
+      '</h3>' +
+      cards(projectGroups.filter((project) => !isOpen(project)));
     const skillsHtml =
       '<dl class="plain__skills">' +
       skills()
@@ -436,7 +493,7 @@
       '<div class="plain__bar">' +
       '<button class="plain__back" type="button" data-action="plain">' +
       '<span aria-hidden="true">&lt;/&gt;</span> ' +
-      esc(t('Editor view')) +
+      esc(t('Developer view')) +
       '</button>' +
       '<span class="plain__spacer"></span>' +
       '<span class="plain__tools">' +
@@ -462,9 +519,10 @@
       '</div>' +
       '<main class="plain__page" id="plain-main">' +
       hero +
+      section('cases', t('Engineering case studies'), casesHtml) +
       section('about', t('About'), aboutHtml) +
       section('experience', t('Experience'), jobsHtml) +
-      section('projects', t('Projects'), projectsHtml) +
+      (projectGroups.length ? section('projects', t('Projects'), projectsHtml) : '') +
       section('skills', t('Skills'), skillsHtml) +
       section('mentoring', t('Mentoring'), mentorHtml) +
       section('education', t('Education'), educationHtml) +
@@ -472,7 +530,7 @@
       section('languages', t('Languages'), languagesHtml) +
       section('contact', t('Contact'), contactHtml) +
       '<footer class="plain__footer"><p>' +
-      esc(t('This is the simple view of a portfolio built like a code editor.')) +
+      esc(t('This is the resume view of a portfolio built like a code editor.')) +
       ' <button type="button" data-action="plain">' +
       esc(t('Open the editor view')) +
       '</button></p></footer>' +
@@ -497,7 +555,7 @@
   function save(on) {
     try {
       if (on) localStorage.setItem(KEY, 'plain');
-      else localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, 'developer');
     } catch (e) {
       // Private mode: the view resets on the next visit.
     }
@@ -509,21 +567,13 @@
     save(on);
     dismissHint();
     document.dispatchEvent(new CustomEvent('portfolio:plain', { detail: on }));
-    // A shared ?view=plain link should not keep forcing the view after a switch.
-    // Other parameters, such as a ?ref= tag, stay in the address.
-    if (!on && /[?&]view=plain/.test(location.search)) {
-      const params = new URLSearchParams(location.search);
-      params.delete('view');
-      const query = params.toString();
-      try {
-        history.replaceState(
-          null,
-          '',
-          location.pathname + (query ? '?' + query : '') + location.hash,
-        );
-      } catch (e) {
-        // file:// pages may refuse history changes.
-      }
+    const url = new URL(location.href);
+    url.searchParams.set('view', on ? 'resume' : 'developer');
+    url.hash = on ? '' : P.getActive()?.id || 'readme';
+    try {
+      history.replaceState(null, '', url.href);
+    } catch {
+      /* Local file preview. */
     }
     if (on) {
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -541,7 +591,11 @@
   // The content can change (another language), so rebuild when it does.
   document.addEventListener('portfolio:content', () => {
     built = false;
-    if (isOn()) render();
+    if (isOn()) {
+      const expanded = $$('.study[open]', page).map((item) => item.dataset.case);
+      render();
+      $$('.study', page).forEach((item) => (item.open = expanded.includes(item.dataset.case)));
+    }
   });
 
   // ---------- Sticky sections bar and the way back up ----------
@@ -605,6 +659,17 @@
   window.addEventListener('resize', onScroll);
 
   page.addEventListener('click', (event) => {
+    const study = event.target.closest('[data-study]');
+    if (study) {
+      const target = $('.study[data-case="' + study.dataset.study + '"]', page);
+      if (target) {
+        event.preventDefault();
+        target.open = true;
+        target.scrollIntoView({ block: 'start' });
+        $('summary', target).focus({ preventScroll: true });
+      }
+      return;
+    }
     if (!event.target.closest('[data-plain-top]')) return;
     window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     // Keyboard users land at the start of the page, not on a vanished button.
@@ -635,7 +700,7 @@
     } catch (e) {
       seen = true;
     }
-    if (seen || isOn()) return;
+    if (seen || isOn() || location.search.includes('view=developer')) return;
     hint = document.createElement('div');
     hint.className = 'notice';
     hint.setAttribute('role', 'status');
@@ -643,7 +708,7 @@
       '<p class="notice__text">' +
       esc(t('Not a developer? The same resume is also a regular page.')) +
       '</p><div class="notice__actions"><button class="notice__primary" type="button" data-action="plain">' +
-      esc(t('Open simple view')) +
+      esc(t('Open resume view')) +
       '</button><button class="notice__close" type="button" aria-label="' +
       esc(t('Close')) +
       '">×</button></div>';
@@ -654,7 +719,7 @@
   if (P.terminal) {
     P.terminal.addCommand('plain', {
       about: 'my resume as a regular page',
-      run: () => (setPlain(true), 'Opening the simple view'),
+      run: () => (setPlain(true), 'Opening the resume view'),
     });
   }
 

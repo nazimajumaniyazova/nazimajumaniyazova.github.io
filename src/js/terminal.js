@@ -71,6 +71,8 @@
 
   const isProject = (file) => Boolean(file) && file.path.startsWith('projects/');
   const projects = P.files.filter(isProject);
+  const projectNotice = () =>
+    esc(P.t('Project demos are being updated.')) + ' ' + fileLink(findFile('selected.md'));
   const wide = window.matchMedia('(min-width: 80em)');
 
   // Everything the fake build needs is read from the project file itself.
@@ -284,8 +286,9 @@
       },
     },
     run: {
-      about: 'start a project (a simulated build): run dachatop',
+      about: 'start a project demo',
       run: (args) => {
+        if (!projects.length) return projectNotice();
         const file = args[0] ? findFile(args[0]) : P.getActive();
         if (isProject(file)) return runProject(file);
         return (
@@ -342,15 +345,13 @@
       about: 'who is behind this site',
       run: () => {
         const t = P.t || ((text) => text);
-        return [
-          'Nazima Jumaniyazova, frontend software engineer from Tashkent.',
-          '5 years with React and TypeScript, 3 of them in banking and fintech.',
-          'Open to relocation and business trips.',
-          'Type {help} to see what this terminal can do.',
-        ]
-          .map((line) => esc(t(line)))
-          .join('\n')
-          .replace('{help}', run('help'));
+        return (
+          esc(t('Frontend engineer · React & TypeScript · Tashkent')) +
+          '\n' +
+          esc(t('Explore {help} or get in touch {hire}.'))
+            .replace('{help}', run('help'))
+            .replace('{hire}', run('hire'))
+        );
       },
     },
     skills: {
@@ -364,12 +365,21 @@
     projects: {
       about: 'list my projects',
       run: () =>
-        P.files
-          .filter((file) => file.path.startsWith('projects/'))
-          .map((file) => fileLink(file))
-          .join('\n') +
-        '\n' +
-        external(GITHUB, 'more on GitHub'),
+        !projects.length
+          ? projectNotice()
+          : P.files
+              .filter((file) => file.path.startsWith('projects/'))
+              .map((file) => fileLink(file))
+              .join('\n') +
+            '\n' +
+            external(GITHUB, 'more on GitHub'),
+    },
+    hire: {
+      about: 'contact me about a role',
+      run: () => {
+        P.openFile('contact');
+        return COMMANDS.contact.run();
+      },
     },
     contact: {
       about: 'how to reach me',
@@ -507,7 +517,7 @@
     // Only the command name is shared (src/js/guestbook.js), never what was typed after it.
     if (!auto) document.dispatchEvent(new CustomEvent('portfolio:command', { detail: name }));
     const result = command.run(args, line);
-    if (result) print(result);
+    if (result) print(result, auto && name === 'whoami' ? 'terminal__welcome' : '');
   }
 
   function complete() {
@@ -600,6 +610,10 @@
     })();
   }
 
+  document.addEventListener('portfolio:content', () => {
+    const welcome = out.querySelector('.terminal__welcome');
+    if (welcome) welcome.innerHTML = COMMANDS.whoami.run();
+  });
   setTimeout(greet, 900);
 
   P.runCommand = execute;

@@ -116,6 +116,9 @@
     if (!options || options.save !== false) {
       try {
         localStorage.setItem(KEY, id);
+        const url = new URL(location.href);
+        url.searchParams.set('lang', id);
+        history.replaceState(history.state, '', url.href);
       } catch (e) {
         // Private mode: the language resets on the next visit.
       }
